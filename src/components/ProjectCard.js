@@ -96,6 +96,130 @@ const Links = styled.div`
   }
 `;
 
+const FeaturedRow = styled.article`
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 72px;
+  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
+  transform: ${({ $visible }) => ($visible ? 'translateY(0)' : 'translateY(28px)')};
+  transition: opacity 0.7s ease, transform 0.7s ease;
+
+  /* every second featured project puts its screenshot on the right */
+  &:nth-of-type(even) > a {
+    order: 2;
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 56px;
+
+    &:nth-of-type(even) > a {
+      order: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+const Shot = styled.a`
+  position: relative;
+  display: block;
+  border: 1px solid ${colors.ink15};
+  background: ${colors.ink04};
+  line-height: 0;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -5px;
+    left: -5px;
+    border-top: 1px solid ${colors.gold};
+    border-left: 1px solid ${colors.gold};
+  }
+
+  &::after {
+    bottom: -5px;
+    right: -5px;
+    border-bottom: 1px solid ${colors.gold};
+    border-right: 1px solid ${colors.gold};
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${colors.gold};
+    outline-offset: 6px;
+  }
+`;
+
+const FeaturedTitle = styled.h3`
+  font-family: ${fonts.display};
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  margin: 0 0 14px 0;
+  color: ${colors.ink};
+`;
+
+const FeaturedDescription = styled.p`
+  font-size: 15px;
+  line-height: 1.7;
+  color: ${colors.ink70};
+  margin: 0 0 20px 0;
+  max-width: 46ch;
+`;
+
+const ProjectLinks = ({ project }) => (
+  <Links>
+    {project.github && (
+      <a href={project.github} target="_blank" rel="noopener noreferrer">
+        <GitHubIcon style={{ fontSize: 16 }} /> GitHub
+      </a>
+    )}
+    {project.external && project.external !== project.github && (
+      <a href={project.external} target="_blank" rel="noopener noreferrer">
+        <LaunchIcon style={{ fontSize: 16 }} /> Live
+      </a>
+    )}
+  </Links>
+);
+
+export const FeaturedProject = ({ project }) => {
+  const [ref, visible] = useRevealOnScroll();
+
+  return (
+    <FeaturedRow ref={ref} $visible={visible}>
+      <Shot href={project.external || project.github} target="_blank" rel="noopener noreferrer">
+        <img src={project.cover} alt={`${project.title} screenshot`} loading="lazy" />
+      </Shot>
+      <div>
+        <FeaturedTitle>{project.title}</FeaturedTitle>
+        <FeaturedDescription>{project.description}</FeaturedDescription>
+        <Tags>
+          {project.tech.map((tech) => <Tag key={tech}>{tech}</Tag>)}
+        </Tags>
+        <ProjectLinks project={project} />
+      </div>
+    </FeaturedRow>
+  );
+};
+
 const ProjectCard = ({ project }) => {
   const [ref, visible] = useRevealOnScroll();
 
@@ -106,18 +230,7 @@ const ProjectCard = ({ project }) => {
       <Tags>
         {project.tech.map((tech) => <Tag key={tech}>{tech}</Tag>)}
       </Tags>
-      <Links>
-        {project.github && (
-          <a href={project.github} target="_blank" rel="noopener noreferrer">
-            <GitHubIcon style={{ fontSize: 16 }} /> GitHub
-          </a>
-        )}
-        {project.external && project.external !== project.github && (
-          <a href={project.external} target="_blank" rel="noopener noreferrer">
-            <LaunchIcon style={{ fontSize: 16 }} /> Live
-          </a>
-        )}
-      </Links>
+      <ProjectLinks project={project} />
     </Card>
   );
 };

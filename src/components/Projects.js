@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-import ProjectCard from './ProjectCard';
+import ProjectCard, { FeaturedProject } from './ProjectCard';
 import { ProjectSkeleton } from './LoadingSkeleton';
 import { colors, fonts } from '../theme';
 
@@ -69,9 +69,16 @@ const Projects = () => {
           {[...Array(3)].map((_, i) => <ProjectSkeleton key={i} />)}
         </Grid>
       ) : (
-        <Grid>
-          {projects.map((project, i) => <ProjectCard key={i} project={project} />)}
-        </Grid>
+        <>
+          {projects.filter((p) => p.featured).map((project) => (
+            <FeaturedProject key={project.title} project={project} />
+          ))}
+          <Grid>
+            {projects.filter((p) => !p.featured).map((project) => (
+              <ProjectCard key={project.title} project={project} />
+            ))}
+          </Grid>
+        </>
       )}
     </Section>
   );

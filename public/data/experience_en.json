@@ -8,9 +8,10 @@
       "logo": "/images/seqone.png",
       "gallery": ["/images/journey/seqone-1.png", "/images/journey/seqone-2.png"],
       "description": [
-        "Working within the API and Agentic team, building AI systems for genomic variant interpretation.",
-        "Built a feature that lets scientists select an SNV/CNV variant and automatically gathers all related information from the platform and scientific literature to generate a synthesizing comment on the variant, including its pathogenicity.",
-        "Tech Stack : Python, AWS, GitLab, AI Agents"
+        "Working within the API and Agentic team, building agentic AI systems for genomic variant interpretation.",
+        "Built a feature that lets scientists select a variant and automatically gathers all related information from the platform and scientific literature to generate a synthesizing analysis on the variant, including its pathogenicity.",
+        "Running fault-tolerant, distributed agent workflows with Temporal, deployed on Kubernetes with Helm and ArgoCD through GitLab CI/CD.",
+        "Tech Stack : Python, AWS, Temporal, Kubernetes, Helm, ArgoCD, GitLab CI/CD, AI Agents"
       ]
     },
     {
@@ -22,10 +23,10 @@
       "logo": "/images/genfit.png",
       "gallery": ["/images/journey/genfit-1.png", "/images/journey/genfit-2.png"],
       "description": [
-        "Building generative AI apps to automate internal processes in the company.",
-        "Maintaining and enhancing a digital pathology pipeline for automated histological tissue detection and cell counting, improving accuracy and throughput.",
+        "Built the backend and agents (OpenAI Agents SDK with custom tools, RAG on Qdrant) of generative AI apps that automate internal processes.",
+        "Maintaining and enhancing a digital pathology pipeline for automated histological tissue detection and cell counting, cutting processing time by 30% and making the codebase modular.",
         "Designed a multi-object detection and tracking system to automate the monitoring of lab rats during clinical trials.",
-        "Tech Stack : Python, FastAPI, AWS S3, AWS Bedrock, LangChain, Qdrant, Redis, Postgres, Kafka, IOT, RAG, Kubernetes."
+        "Tech Stack : Python, FastAPI, OpenAI Agents SDK, AWS S3, AWS Bedrock, LangChain, Qdrant, Redis, Postgres, Kafka, IoT, RAG, Kubernetes."
       ]
     },
     {
@@ -39,7 +40,7 @@
       "description": [
         "Contributed to a web app generating 4,000+ quality & MSAT reports/year, working with developers, data scientists, and AI engineers.",
         "Helped in designing and integrating an intelligent agent (LangGraph) with custom tools to produce formatted tables and charts.",
-        "Developed custom tools for data retrieval from VDB, Table genreation and for generating graphical representations.",
+        "Developed custom tools for data retrieval from VDB, table generation and for generating graphical representations.",
         "Created an evaluation pipeline for the RAG application.",
         "Built data pipelines to extract and clean information from Excel files for analysis.",
         "Evaluated vector databases (Pinecone & Redis) for performance.",

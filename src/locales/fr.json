@@ -17,7 +17,7 @@
     "ctaSecondary": "CONTACT"
   },
   "heroExtra": {
-    "location": "France"
+    "location": "Montpellier, France"
   },
   "journey": {
     "scene": "SCÈNE 01",
@@ -50,6 +50,6 @@
   "contact": {
     "scene": "SCÈNE 05 — FIN",
     "heading": "Discutons",
-    "description": "Je suis actuellement ingénieur IA chez SeqOne, où je construis des systèmes d'IA générative et des plateformes agentiques. Que vous souhaitiez discuter d'IA, de MLOps, de systèmes agentiques, ou d'une opportunitém n'hésitez pas à me contacter."
+    "description": "Je suis actuellement ingénieur IA chez SeqOne, où je construis des systèmes d'IA générative et des plateformes agentiques. Que vous souhaitiez discuter d'IA, de MLOps, de systèmes agentiques, ou d'une opportunité, n'hésitez pas à me contacter."
   }
 }

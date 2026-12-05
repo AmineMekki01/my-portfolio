@@ -88,7 +88,7 @@ const TechnicalStack = () => {
       <Cloud>
         {techStackData.map((tool, i) => (
           <Chip key={tool.name} $delay={DELAYS[i % DELAYS.length]}>
-            <img src={tool.icon} alt="" />
+            {tool.icon && <img src={tool.icon} alt="" />}
             {tool.name}
           </Chip>
         ))}
