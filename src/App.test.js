@@ -1,21 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import { I18nextProvider } from 'react-i18next';
+import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
-import i18n from './i18n';
 
-beforeEach(() => {
-  global.fetch = jest.fn(() => new Promise(() => {}));
-});
-
-afterEach(() => {
-  jest.resetAllMocks();
-});
-
-test('renders the hero name', () => {
-  render(
-    <I18nextProvider i18n={i18n}>
-      <App />
-    </I18nextProvider>
-  );
-  expect(screen.getByText(/Amine MEKKI/i)).toBeInTheDocument();
+test('renders in English and switches to French', () => {
+  localStorage.setItem('lang', 'en');
+  render(<App />);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('agentic applications');
+  fireEvent.click(screen.getByRole('button', { name: 'Voir en français' }));
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('applications agentiques');
+  expect(document.documentElement.lang).toBe('fr');
 });
